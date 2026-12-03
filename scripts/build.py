@@ -60,7 +60,7 @@ def page(path, title, desc, main, ld=None, crumbs=None, ads=False, tool=False, n
 <meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
 {head_extra}<title>{esc(title)}</title>
 <meta name='description' content='{esc(desc)}'>
-<link rel='canonical' href='{canon}'>
+{'' if path == '/404.html' else "<link rel='canonical' href='" + canon + "'>"}
 <meta name='robots' content='{"noindex, follow" if noindex else "index, follow, max-image-preview:large"}'>
 <meta property='og:type' content='website'><meta property='og:site_name' content='{NAME}'>
 <meta property='og:title' content='{esc(title)}'><meta property='og:description' content='{esc(desc)}'><meta property='og:url' content='{canon}'>
@@ -376,7 +376,7 @@ def build():
         ('/how-it-works/', 'How Send works: direct, encrypted file transfer between devices', 'A plain explanation of how Send pairs two devices with a code and moves files directly over an encrypted WebRTC connection, with nothing uploaded.', HOW, None, [('How it works', '/how-it-works/')], True, False),
         ('/security/', 'Is Send secure? Encryption, one-time codes and honest limits', 'What protects your files on Send: compulsory end-to-end encryption, no storage, one-time codes, accept-first downloads, a safety code, and the limits to know.', SEC, None, [('Security', '/security/')], True, False),
         ('/faq/', 'Send FAQ: file size, browsers, safety and more', 'Answers about Send: size limits, browsers, why devices may not connect, saving received files, safety codes, mobile data and installing the app.', FAQ_PAGE, [faq_ld(FAQ)], [('FAQ', '/faq/')], True, False),
-        ('/about/', 'About Send by GroupChatOn', 'Why Send exists: a free, private way to move files and notes directly between devices without email limits, compression or cloud copies.', ABOUT, None, [('About', '/about/')], True, False),
+        ('/about/', 'About Send by GroupChatOn', 'Why Send exists: a free, private way to move files and notes directly between devices without email limits, compression or cloud copies.', ABOUT, None, [('About', '/about/')], False, False),   # no ads on About (owner rule; audit 3 Dec 2026)
         ('/contact/', 'Contact Send by GroupChatOn', 'How to reach the Send team with a question, an idea, a transfer problem or a security report.', CONTACT, None, [('Contact', '/contact/')], False, False),
         ('/privacy-policy/', 'Privacy policy | Send by GroupChatOn', 'How Send handles data: files go device to device and are never stored; what the pairing service sees; local settings; fonts; ads on info pages.', PRIVACY.replace('{date}', date), None, [('Privacy policy', '/privacy-policy/')], False, False),
         ('/terms-of-use/', 'Terms of use | Send by GroupChatOn', 'The rules for using Send: your responsibility for what you share, no storage or recovery, availability and liability.', TERMS.replace('{date}', date), None, [('Terms of use', '/terms-of-use/')], False, False),
@@ -384,7 +384,7 @@ def build():
     ]
     for path, title, desc, main, ld, crumbs, ads, tool in pages:
         wr((path.strip('/') + '/index.html') if path != '/' else 'index.html', page(path, title, desc, main, ld, crumbs, ads, tool))
-    wr('404.html', page('/404.html', 'Page not found | Send', 'This page does not exist on Send by GroupChatOn.', NOTFOUND, noindex=True))
+    wr('404.html', page('/404.html', 'Page not found | Send', 'This page does not exist on Send by GroupChatOn. Send files and notes straight from one device to another, encrypted and free.', NOTFOUND, noindex=True))
 
     wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
        ''.join('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, p[0], today.isoformat()) for p in pages) + '</urlset>\n')

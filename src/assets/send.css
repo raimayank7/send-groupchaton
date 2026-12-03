@@ -199,3 +199,7 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);verti
   .ftr-base a{display:inline-flex;align-items:center;min-height:44px}
   .google-auto-placed{max-width:100%;overflow:hidden}.google-auto-placed>ins.adsbygoogle{width:100%!important}
 }
+
+/* Audit 3 Dec 2026: an Auto ad Google could not fill leaves an invisible frame over links; hide it; ad frames never scroll the page sideways */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+html{overflow-x:clip}
