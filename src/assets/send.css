@@ -203,3 +203,5 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);verti
 /* Audit 3 Dec 2026: an Auto ad Google could not fill leaves an invisible frame over links; hide it; ad frames never scroll the page sideways */
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 html{overflow-x:clip}
+/* the orange word "Send" in the light header: a step darker for contrast (4.9:1) */
+html[data-theme=light] .brand-t{color:#c2410c}
